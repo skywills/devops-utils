@@ -90,3 +90,16 @@ docker buildx build --platform linux/amd64,linux/arm64 \
              --build-arg NODE_VERSION=22.23.4 \
              --build-arg ALPINE_VERSION=3.24 \
              -t nathapp/node-bun:22.23.4-1.4.4-alpine --push .
+
+## bun 1.4.5 (2026-12-02, pushed 2026-12-03)
+docker buildx build --platform linux/amd64,linux/arm64 \
+             --build-arg BUN_VERSION=1.4.5 \
+             --build-arg NODE_VERSION=22.21.0 \
+             --build-arg ALPINE_VERSION=3.22 \
+             -t nathapp/node-bun:22.21.0-1.4.5-alpine --push .
+
+docker buildx build --platform linux/amd64,linux/arm64 \
+             --build-arg BUN_VERSION=1.4.5 \
+             --build-arg NODE_VERSION=26.12.1 \
+             --build-arg ALPINE_VERSION=3.24 \
+             -t nathapp/node-bun:26.12.1-1.4.5-alpine --push .
