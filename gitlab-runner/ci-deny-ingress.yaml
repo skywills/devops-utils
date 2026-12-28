@@ -1,0 +1,19 @@
+# Denies all incoming pod traffic in the CI job namespace of the home k3s.
+#
+# Docker-in-Docker jobs run dockerd without TLS on port 2375. Service containers
+# share the job pod's network, so without this policy any pod on the node can use
+# that Docker API while the job runs. Jobs reach their own services over localhost,
+# which a NetworkPolicy does not touch, and outgoing traffic stays open.
+# Applies to every runner that starts its jobs in `ci`.
+#
+# Apply:    kubectl --context subrina-sa@cluster-home apply -f ci-deny-ingress.yaml
+# Rollback: kubectl --context subrina-sa@cluster-home delete -f ci-deny-ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-ingress
+  namespace: ci
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
